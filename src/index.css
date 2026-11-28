@@ -1,3 +1,91 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Color tokens as RGB triplets so Tailwind opacity modifiers work. */
+:root {
+  --paper: 245 246 248;
+  --raised: 255 255 255;
+  --ink: 20 23 31;
+  --soft: 75 82 96;
+  --faint: 100 108 122;
+  --line: 227 230 235;
+  --hl: 255 228 92; /* highlighter */
+  --danger: 190 38 38;
+  color-scheme: light dark;
+}
+
+/* Dark: follows the device unless the user picked Light... */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: 15 17 21;
+    --raised: 24 27 33;
+    --ink: 233 235 239;
+    --soft: 176 182 194;
+    --faint: 139 146 160;
+    --line: 40 44 53;
+    --hl: 255 228 92;
+    --danger: 248 113 113;
+  }
+}
+
+/* ...and always when the user picked Dark. */
+:root[data-theme='dark'] {
+  --paper: 15 17 21;
+  --raised: 24 27 33;
+  --ink: 233 235 239;
+  --soft: 176 182 194;
+  --faint: 139 146 160;
+  --line: 40 44 53;
+  --hl: 255 228 92;
+  --danger: 248 113 113;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  ::selection {
+    background: rgb(var(--hl));
+    color: #14171f;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ink text-paper hover:bg-ink/85;
+  }
+  .btn-ghost {
+    @apply text-soft hover:bg-ink/5 hover:text-ink;
+  }
+  .btn-outline {
+    @apply border border-line text-ink hover:bg-ink/5;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-raised px-3 py-2.5 text-[15px] placeholder:text-faint focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
